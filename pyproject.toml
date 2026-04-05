@@ -1,0 +1,25 @@
+[project]
+name = "brick-ontology-mcp"
+version = "0.1.0"
+description = "MCP server for Brick Schema ontology — validate, search, and explore building metadata classes"
+requires-python = ">=3.11"
+license = "MIT"
+readme = "README.md"
+keywords = ["brick", "ontology", "mcp", "smart-buildings", "iot", "metadata"]
+dependencies = [
+    "mcp[cli]>=1.0.0",
+    "brickschema>=0.7.0",
+]
+
+[project.scripts]
+brick-ontology-mcp = "brick_ontology_mcp.server:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/brick_ontology_mcp"]
